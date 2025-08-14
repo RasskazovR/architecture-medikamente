@@ -1,0 +1,72 @@
+@startuml
+title Медикаменте - Целевая контекстная диаграмма
+
+top to bottom direction
+
+!includeurl https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/refs/heads/master/C4_Context.puml
+
+Person_Ext(customer, "Клиент", "Клиент")
+
+
+
+Person(receptionEmployee, "Сотрудник ресепшена", "Обработка клиентов, запись на приём")
+Person(medicalEmployee, "Медицинский сотрудник", "Приём клиентов, приём анализов, ведение мед. карты")
+
+System_Boundary(border, "Медикаменте") {
+    System(mobileApp, "Мобильное приложение")
+    System(acc1c, "1С Бухгалтерия", "")
+    System(inv1C, "1С Торговля и склад", "", "")
+    System(apiGateway, "API Gateway", "")
+    System(paymentGateway, "Платежный шлюз", "")
+    System(crm, "CRM", "")
+    System(clientPortal, "Портал клиентов", "")
+    System(receptionPortal, "Портал ресепшена", "")
+    System(auth, "Сервис авторизации", "")
+    System(monitoring, "Сервис мониторинга и алертинга", "")
+    System(pd, "Хранилище ПДн", "")
+    System(files, "Хранилище документов", "")
+
+    System_Boundary(an, "Аналитика") {
+        System(anon, "Сервис анонимизации / токенизации", "")
+        System(ml, "ML/AI сервис", "")
+        System(dwh, "DWH сервис", "")
+        System(dlake, "Data Lake сервис", "")
+        System(bi, "BI сервис", "")
+    }
+}
+
+System_Ext(paymentProvider, "Платежный провайдер", "Обработка платежей")
+System_Ext(cloudKkt, "Облачная ККМ", "Печать и отправка чеков")
+System_Ext(laboratory, "Медицинская лаборатория", "Резульаты анализов")
+
+Rel(customer, apiGateway, "")
+Rel(mobileApp, apiGateway, "")
+Rel(apiGateway, auth, "")
+Rel(receptionEmployee, apiGateway, "")
+Rel(medicalEmployee, apiGateway, "")
+Rel(apiGateway, clientPortal, "")
+Rel(apiGateway, receptionPortal, "")
+Rel(receptionPortal, crm, "")
+Rel(clientPortal, crm, "")
+Rel(clientPortal, paymentGateway, "")
+Rel(paymentGateway, cloudKkt, "")
+Rel(paymentGateway, paymentProvider, "")
+Rel(paymentGateway, acc1c, "")
+Rel(crm, monitoring, "")
+Rel(auth, monitoring, "")
+Rel(paymentGateway, monitoring, "")
+Rel(crm, laboratory, "")
+Rel(crm, pd, "")
+Rel(crm, files, "")
+Rel(crm, acc1c, "")
+Rel(crm, inv1C, "")
+Rel(acc1c, inv1C, "")
+Rel(crm, dlake, "")
+Rel(dlake, dwh, "")
+Rel(dwh, anon, "")
+Rel(anon, bi, "")
+Rel(bi, ml, "")
+Rel(anon, ml, "")
+
+
+@enduml
